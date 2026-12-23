@@ -12,6 +12,12 @@ Alles steckt in `index.html`, ohne Build-Schritt. Neue Motive kommen in die List
 
 Schrift: Fredoka (SIL Open Font License, siehe `FREDOKA-LICENSE.txt`).
 
+## Update veröffentlichen
+
+1. In `index.html` die Zeile `const VERSION='…'` erhöhen.
+2. In `version.json` dieselbe Nummer und unter `neu` einen kurzen Satz eintragen.
+3. Pushen. Die App bietet das Update von selbst an.
+
 ## Rechte
 
 © 2026 Dennis Hermann. Alle Rechte vorbehalten. Kopieren, Verändern und Weiterverbreiten nur mit schriftlicher Erlaubnis, siehe [`LICENSE`](LICENSE). Die Schrift Fredoka ist davon ausgenommen.
