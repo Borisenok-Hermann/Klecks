@@ -63,7 +63,7 @@ h2{font-size:26px;margin:40px 0 14px}
   <div><button class="btn" id="pick">Foto auswählen</button><input type="file" id="file" accept="image/*" hidden></div>
   <p id="msg" role="status" hidden></p></div>
  <div class="grid" id="own"></div>
- <footer style="margin-top:40px;font-size:14px">© 2026 Dennis Hermann. Alle Rechte vorbehalten.<br>Kopieren und Weiterverbreiten nur mit Erlaubnis.<br><a class="btn alt" id="coffee" href="https://buymeacoffee.com/borisenok" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;margin:12px 0;font-size:16px;text-decoration:none">☕ Kaffee spendieren</a><br>Version <span id="ver"></span><br><button class="btn alt" id="chk" style="margin-top:12px;font-size:16px">Nach Updates suchen</button> <span id="chkMsg" role="status"></span></footer>
+ <footer style="margin-top:40px;font-size:14px">© 2026 Dennis Hermann. Alle Rechte vorbehalten.<br>Kopieren und Weiterverbreiten nur mit Erlaubnis.<br><button class="btn alt" id="aboutBtn" style="margin:12px 0;font-size:16px">☕ Kaffee spendieren</button><br>Version <span id="ver"></span><br><button class="btn alt" id="chk" style="margin-top:12px;font-size:16px">Nach Updates suchen</button> <span id="chkMsg" role="status"></span></footer>
  <div id="upd" role="status" hidden><div><b></b><p></p></div><button class="btn" id="updGo"></button><button id="updX" aria-label="Hinweis schließen">×</button></div>
 </main>
 
@@ -110,6 +110,7 @@ dialog p{margin:0 0 16px}dialog img+p{margin-top:12px}dialog div{display:flex;ga
  <div id="pal"></div>
 </section>
 <dialog id="dlg"></dialog>
+<dialog id="about" aria-labelledby="abT"><h2 id="abT" style="margin:0 0 12px">Hi, ich bin Dennis</h2><section style="text-align:left;font-size:16px;line-height:1.45"><p>Inhaber von Hermann'S Repair in Bremen. Tagsüber repariere ich Handys, Tablets und Co., damit eure Geräte länger leben statt im Müll zu landen.</p><p>Abends baue ich eigene Apps und kleine Spiele – alles allein, aus Spaß und Leidenschaft fürs Tüfteln.</p><p>Mit einem Kaffee unterstützt du genau das: neue Werkzeuge und Ersatzteile für die Werkstatt und mehr Zeit für meine Projekte. Danke, dass du dabei bist!</p></section><div style="flex-wrap:wrap"><a class="btn" id="coffee" href="https://buymeacoffee.com/borisenok" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">☕ Kaffee spendieren</a><button class="btn alt" id="abX">Schließen</button></div></dialog>
 
 <script>
 /* ---------- Motive: jede Form = {c: Farbnummer, p: Path2D, w: Strichstärke} ---------- */
@@ -1327,7 +1328,7 @@ function hero(){const M=get(SCENES.find(s=>s.id=='winter')),c=$('hero'),x=c.getC
 function start(d){home();setTimeout(()=>{hero();document.fonts?.load('600 20px Fredoka').then(()=>{hero();req()}).catch(()=>{})},20);const s=d?.open&&[...SCENES,...own].find(s=>s.id==d.open);if(s)open(s)}
 start();
 /* ---------- Updates: VERSION muss mit version.json übereinstimmen ---------- */
-const VERSION='1.6.2';$('ver').textContent=VERSION;
+const VERSION='1.6.3';$('ver').textContent=VERSION;
 const newer=(a,b)=>{a=String(a).split('.');b=b.split('.');for(let i=0;i<3;i++)if((+a[i]||0)!=(+b[i]||0))return(+a[i]||0)>(+b[i]||0);return false};
 const banner=(t,p,go)=>{const u=$('upd');u.querySelector('b').textContent=t;u.querySelector('p').textContent=p;$('updGo').textContent=go||'';$('updGo').hidden=!go;u.hidden=false};
 const info=()=>fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});
@@ -1340,6 +1341,7 @@ async function check(man){if(!man&&Date.now()-lastC<3e5)return;lastC=Date.now();
    else if(man)$('chkMsg').textContent='Ein Update ist unterwegs. Probier es in ein paar Minuten noch mal.'}
   else if(man)$('chkMsg').textContent='Du hast die neueste Version.'}
  catch{if(man)$('chkMsg').textContent='Keine Verbindung. Probier es später noch mal.'}}
+$('aboutBtn').onclick=()=>$('about').showModal();$('abX').onclick=()=>$('about').close();$('about').onclick=e=>{if(e.target==$('about'))$('about').close()};
 $('chk').onclick=()=>check(true);$('updX').onclick=()=>{$('upd').hidden=true};
 $('updGo').onclick=async()=>{$('updGo').textContent='Lädt …';$('updGo').disabled=true;try{await(await navigator.serviceWorker?.getRegistration())?.update()}catch{}location.reload()};
 const old=load('ver',null);if(old!=VERSION){store('ver',VERSION);if(old&&newer(VERSION,old))info().then(n=>banner('Klecks ist jetzt aktuell',n.version==VERSION&&n.neu||'Version '+VERSION)).catch(()=>{})}
