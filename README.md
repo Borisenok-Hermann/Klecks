@@ -2,7 +2,7 @@
 
 Malen nach Zahlen als Web-App: Farbe wählen, schraffierte Felder antippen, Bild ausmalen.
 
-- 108 Motive und eigene Fotos als Malvorlage (Fotos bleiben auf dem Gerät)
+- 141 Motive und eigene Fotos als Malvorlage (Fotos bleiben auf dem Gerät)
 - Entspannte Musik und Naturgeräusche, live im Browser erzeugt
 - Zoom mit zwei Fingern, Tipp-Funktion, Zeitraffer, Bild sichern
 - Läuft offline und als App auf dem Home-Bildschirm
